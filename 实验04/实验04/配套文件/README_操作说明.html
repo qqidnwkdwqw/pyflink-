@@ -1,0 +1,11 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验4操作说明</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#243548;max-width:1200px;margin:35px auto;padding:0 24px}h1,h2,h3{color:#173f7a;line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin-top:32px}h3{font-size:19px}a{color:#005dab}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cad5df;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f8}code{font-family:Consolas,monospace}pre{background:#f1f5f9;overflow:auto;padding:16px;line-height:1.55}p{margin:12px 0}@media print{body{font-size:11pt;margin:0}a{color:inherit}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style></head><body><h1>实验4操作说明</h1>
+<p>先阅读总指导书中对应的实验。</p>
+<h2>配置并生成</h2>
+<p>用现有 Python 打开本实验目录，确认 <code>lab.py</code> 与 <code>data</code> 同层。按指导书预测公开范围，在 <code>lab.py</code> 填写 <code>MIN_COUNT</code> 和一个尚未使用的 <code>OUTPUT_NAME</code>。下面以 <code>public-r01</code> 为例，核验命令使用你实际填写的目录名。若终端使用 <code>python3</code>，两条命令使用同一解释器。</p>
+<pre><code class="language-bash">python lab.py
+python verify_outputs.py --output results/public-r01
+</code></pre>
+<p>打开本轮 <code>results/目录名/public/report.html</code>。以 <code>internal</code> 的汇总为对账起点，核对 <code>public</code> 两张图分别使用了哪些订单、各自的金额合计，以及两份公开 CSV 的字段。</p>
+<h2>提交</h2>
+<p>提交 <code>lab.py</code>、本轮 <code>public</code> 中的报告页面及两份 CSV，以及填写后的实验4报告。<code>internal</code> 供现场对账。</p>
+</body></html>

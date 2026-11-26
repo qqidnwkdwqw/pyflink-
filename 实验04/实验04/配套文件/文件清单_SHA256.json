@@ -1,0 +1,57 @@
+[
+  {
+    "file": "case_core.py",
+    "size": 3253,
+    "sha256": "508fe9a6a4fa67c7a08789cdd737b0b39f5fba1aedc040deaaf24d9145263ccf"
+  },
+  {
+    "file": "data/orders_window.jsonl",
+    "size": 481,
+    "sha256": "50956a1b9f9909c7d7df35cc2d84e2e6a42b1e7fe2c063a98bdc43eb8ab8617a"
+  },
+  {
+    "file": "lab.py",
+    "size": 782,
+    "sha256": "893833fe0af7faea994d76539677ffa01eea4cdc08b1fee4555f7c479802ae0c"
+  },
+  {
+    "file": "make_report.py",
+    "size": 3519,
+    "sha256": "b33311b164daf3b37aeea3b88a43e0d64d1ea0f7c37b7c0c229a2a7eb30e4d3b"
+  },
+  {
+    "file": "README_操作说明.html",
+    "size": 1896,
+    "sha256": "184d818af3dae61dbaed1625ce08200151cbf5ce66ead7db7be92c1abe7c8438"
+  },
+  {
+    "file": "README_操作说明.md",
+    "size": 869,
+    "sha256": "c78ad5419a7490bff0db407736382c459d285878fbd5526b87eb309ce50ae6d9"
+  },
+  {
+    "file": "requirements.txt",
+    "size": 64,
+    "sha256": "e19b2d330b1334081bd4a1d54a877af7e6dc91ca0dc7fa1aeed13af638ce0699"
+  },
+  {
+    "file": "scripts/check_ready.py",
+    "size": 123,
+    "sha256": "59e56ab9470da58bcd3477363f2c149b4cf86361451b2a6f4057fd02d985728d"
+  },
+  {
+    "file": "verify_outputs.py",
+    "size": 1313,
+    "sha256": "4a5193a53448ef8f2e1e1884e0b5569f774a7f5c75726b225fdeb6ded97b1e30"
+  },
+  {
+    "file": "文件功能与用法.html",
+    "size": 2470,
+    "sha256": "06ee2353e725c5213bfddcf6888f77106b92757ea4e2a284570e0ec89889e577"
+  },
+  {
+    "file": "文件功能与用法.md",
+    "size": 1271,
+    "sha256": "7465552778fbfa0818f9280c03c7f918a11bf140efcca1d8f81c94993732de4d"
+  }
+]
