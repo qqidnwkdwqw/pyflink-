@@ -1,0 +1,107 @@
+[
+  {
+    "file": "case_core.py",
+    "size": 747,
+    "sha256": "2c6b09e4782885e67c30e94e858bea88bc2abd7a85ba20196b344c8b944e3a60"
+  },
+  {
+    "file": "data/raw_orders.jsonl",
+    "size": 514,
+    "sha256": "23259fca015d0c875e66487a07fb9a78c940ba64ef96f4d1409a8db5e8c5ddff"
+  },
+  {
+    "file": "lab.py",
+    "size": 4062,
+    "sha256": "a7ba5902d9e166553ba301fef63662f47bb4a4d9bba61e264651c8cf403e8987"
+  },
+  {
+    "file": "README_操作说明.html",
+    "size": 2552,
+    "sha256": "aaf57211573f6640cb4a0ff1cc67c52e885d3041a9a606505ff3a335fc7b8f7b"
+  },
+  {
+    "file": "README_操作说明.md",
+    "size": 1407,
+    "sha256": "dc990dd283ed7ad86a324b3d4f8d9ebb4f97038b700c86830514c66206612392"
+  },
+  {
+    "file": "requirements.txt",
+    "size": 21,
+    "sha256": "6d139623cf80c91d05a97d51fc8b8296689771b3d11daa98b4e50b73b76baafb"
+  },
+  {
+    "file": "scripts/activate.sh",
+    "size": 443,
+    "sha256": "90969054dc09bbc34f84275de52695ece61c25b5811065bce504ff3101be5d5f"
+  },
+  {
+    "file": "scripts/check_ready.py",
+    "size": 421,
+    "sha256": "c02cfe459afbcb1efc8186797f5aecd691e050da007381cff953ea148fd51815"
+  },
+  {
+    "file": "smoke_test.py",
+    "size": 457,
+    "sha256": "f01d714d64f57343cf6310f14ff4fd8dad5524a7ebb476265c3768f211f63cfb"
+  },
+  {
+    "file": "verify_outputs.py",
+    "size": 1221,
+    "sha256": "f19e6a1f06b1908bfdde48c689f5ce8c46f2a824e49ceb3a07ba6e200dcd802e"
+  },
+  {
+    "file": "文件功能与用法.html",
+    "size": 3526,
+    "sha256": "0ebdeb481dd24bfc68fd8613b1fbb8a7f201250c8529eeae1edf4733db5f2a0d"
+  },
+  {
+    "file": "文件功能与用法.md",
+    "size": 2145,
+    "sha256": "db6a1efaff1b1b5455365a0809d3bafe4ee1146d1899145d001fda3c726ff45f"
+  },
+  {
+    "file": "环境与运行/01_环境准备.html",
+    "size": 3156,
+    "sha256": "b74466f871258a01f2cb404c9bf8171fe45f79db0845b09d568ea1b7839f9f42"
+  },
+  {
+    "file": "环境与运行/01_环境准备.md",
+    "size": 1954,
+    "sha256": "eadf8d0bd5c531bd4665001501e14ed23cbb7f1fd71b76e480ed30f992551300"
+  },
+  {
+    "file": "环境与运行/02_故障排查.html",
+    "size": 5975,
+    "sha256": "8a29759711f2cbec1ec03405fb09425f1d1612b911da16aa8b434c5aeab121eb"
+  },
+  {
+    "file": "环境与运行/02_故障排查.md",
+    "size": 4228,
+    "sha256": "67c3885a2122ddd7ac8d957dea96ea953cd62f74b1a29d7411e81dcde8d0eee4"
+  },
+  {
+    "file": "环境与运行/activate_course.sh",
+    "size": 964,
+    "sha256": "99ebf9e2283464060fbe244b24d96f0fddeea55f34b328dc6c256927f5caf66e"
+  },
+  {
+    "file": "环境与运行/check_environment.py",
+    "size": 1276,
+    "sha256": "fd8c4f69585801b04d7b730bbe64c1111986b2c635ca710c70e3a01cdf3f5cc6"
+  },
+  {
+    "file": "环境与运行/requirements-course.txt",
+    "size": 21,
+    "sha256": "6d139623cf80c91d05a97d51fc8b8296689771b3d11daa98b4e50b73b76baafb"
+  },
+  {
+    "file": "环境与运行/官方参考与版本依据.html",
+    "size": 2035,
+    "sha256": "9e96ae11d522ca8b4fc4b09b17db8356710eb088b102f6691d74a3336f75294b"
+  },
+  {
+    "file": "环境与运行/官方参考与版本依据.md",
+    "size": 681,
+    "sha256": "0216a969981652fa9d3577b6da0eefbe507f38037e812723784bd92d07ee2e14"
+  }
+]

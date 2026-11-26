@@ -1,0 +1,10 @@
+order_id,category,quantity,unit_price_cent,status
+e9101,book,2,1200,PAID
+e9102,tool,3,700,PAID
+e9103,book,1,3300,PAID
+e9104,pen,5,350,PAID
+e9105,tool,1,900,PAID
+e9106,book,0,900,PAID
+e9107,pen,2,0,PAID
+e9108,tool,2,1000,CREATED
+e9109,book,1,800,REFUNDED

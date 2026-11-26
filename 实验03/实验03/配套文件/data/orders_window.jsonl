@@ -1,0 +1,4 @@
+{"order_id": "o9001", "user_id": "u1", "amount": 1990, "event_time": "2026-10-13T04:00:01+00:00", "region": "华北"}
+{"order_id": "o9002", "user_id": "u2", "amount": 2000, "event_time": "2026-10-13T04:00:08+00:00", "region": "华东"}
+{"order_id": "o9003", "user_id": "u1", "amount": 3000, "event_time": "2026-10-13T04:00:04+00:00", "region": "华北"}
+{"order_id": "o9004", "user_id": "u3", "amount": 500, "event_time": "2026-10-13T04:00:12+00:00", "region": "未知地区"}

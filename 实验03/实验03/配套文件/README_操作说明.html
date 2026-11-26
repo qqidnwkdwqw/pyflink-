@@ -1,0 +1,17 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验3操作说明</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#243548;max-width:1200px;margin:35px auto;padding:0 24px}h1,h2,h3{color:#173f7a;line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin-top:32px}h3{font-size:19px}a{color:#005dab}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cad5df;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f8}code{font-family:Consolas,monospace}pre{background:#f1f5f9;overflow:auto;padding:16px;line-height:1.55}p{margin:12px 0}@media print{body{font-size:11pt;margin:0}a{color:inherit}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style></head><body><h1>实验3操作说明</h1>
+<p>先阅读总指导书中对应的实验。</p>
+<h2>启动课程环境</h2>
+<p>在 Ubuntu 中，把本实验的整个 <code>配套文件</code> 文件夹复制到 <code>~/course-flink</code>，按下面的路径重命名。确认 <code>lab.py</code>、<code>data</code> 和 <code>scripts</code> 位于该目录下。首次安装或环境检查失败时，打开 <a href="%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%BF%90%E8%A1%8C/01_%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87.html">环境准备</a>。</p>
+<pre><code class="language-bash">cd ~/course-flink/lab03
+source scripts/activate.sh
+python scripts/check_ready.py
+</code></pre>
+<h2>设置并运行</h2>
+<p>阅读 <code>data/replayed.jsonl</code> 和 <code>data/users.csv</code>，先按指导书预测重发去向和两个窗口的金额。在 <code>lab.py</code> 选择 <code>KEY_FIELD</code> 和 <code>WINDOW_SECONDS</code>。</p>
+<pre><code class="language-bash">python -u lab.py
+python verify_outputs.py
+</code></pre>
+<p>先从 <code>results/routes.jsonl</code> 核对同一订单第一次到达与重发的去向。再从 <code>accepted.jsonl</code> 查保留订单的时间和地区，按窗口将 <code>window_summary.csv</code> 中的地区行相加。核对窗口总额与保留明细总额。</p>
+<h2>提交</h2>
+<p>提交 <code>lab.py</code>、<code>routes.jsonl</code>、<code>accepted.jsonl</code>、<code>window_summary.csv</code> 和填写后的实验3报告。报告内摘录实际分类或窗口输出。</p>
+</body></html>

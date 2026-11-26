@@ -1,0 +1,19 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验2操作说明</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#243548;max-width:1200px;margin:35px auto;padding:0 24px}h1,h2,h3{color:#173f7a;line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin-top:32px}h3{font-size:19px}a{color:#005dab}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cad5df;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f8}code{font-family:Consolas,monospace}pre{background:#f1f5f9;overflow:auto;padding:16px;line-height:1.55}p{margin:12px 0}@media print{body{font-size:11pt;margin:0}a{color:inherit}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style></head><body><h1>实验2操作说明</h1>
+<p>先阅读总指导书中对应的实验。</p>
+<h2>启动课程环境</h2>
+<p>在 Ubuntu 中，把本实验的整个 <code>配套文件</code> 文件夹复制到 <code>~/course-flink</code>，按下面的路径重命名。确认 <code>lab.py</code>、<code>data</code> 和 <code>scripts</code> 位于该目录下。首次安装或环境检查失败时，打开 <a href="%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%BF%90%E8%A1%8C/01_%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87.html">环境准备</a>。</p>
+<pre><code class="language-bash">cd ~/course-flink/lab02
+source scripts/activate.sh
+python scripts/check_ready.py
+</code></pre>
+<h2>填写两个位置</h2>
+<p>在 <code>valid_amount</code> 中实现金额要求。先用金额 1 分、上限 100000000 分、布尔值和字符串各推一遍，确认边界及类型判断都符合题意。</p>
+<p>阅读 <code>UPDATE_ASSIGNMENT</code> 拼入的 SQL。冲突行由 <code>user_id</code> 定位，待插入的新值在 <code>excluded</code> 上。自行写出两个更新赋值，使已有行的笔数和金额采用本轮完整汇总。</p>
+<h2>运行与核对</h2>
+<pre><code class="language-bash">python -u lab.py
+python verify_outputs.py
+</code></pre>
+<p>按顺序检查 <code>results/clean.jsonl</code>、<code>dirty.jsonl</code>、<code>user_stats.csv</code> 和 <code>serving.db</code>。从异常文件中选一条消息，查明在哪一层被拒绝。再选一个用户，把手算、SQL 汇总和两次写入后的数据库结果对齐。若结果偏差，先从最早出现差异的输出定位。</p>
+<h2>提交</h2>
+<p>提交 <code>lab.py</code>、四份结果文件和填写后的实验2报告。报告内摘录实际分流或核验输出。</p>
+</body></html>

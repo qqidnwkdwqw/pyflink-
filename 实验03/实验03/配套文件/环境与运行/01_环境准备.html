@@ -1,0 +1,39 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验环境准备</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#243548;max-width:1200px;margin:35px auto;padding:0 24px}h1,h2,h3{color:#173f7a;line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin-top:32px}h3{font-size:19px}a{color:#005dab}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cad5df;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f8}code{font-family:Consolas,monospace}pre{background:#f1f5f9;overflow:auto;padding:16px;line-height:1.55}p{margin:12px 0}@media print{body{font-size:11pt;margin:0}a{color:inherit}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style></head><body><h1>实验环境准备</h1>
+<p>已有课程环境可直接跳到第 5 步。首次配置使用 Windows、WSL2 Ubuntu 24.04、Java 17、Python 3.12 和包内固定版本的 PyFlink。</p>
+<h2>1. 安装 Ubuntu</h2>
+<p>在 Windows 管理员 PowerShell 执行：</p>
+<pre><code class="language-powershell">wsl --install -d Ubuntu-24.04
+</code></pre>
+<p>按系统提示完成安装，从开始菜单打开 Ubuntu。首次打开时创建 Linux 用户和密码。回到 PowerShell，运行 <code>wsl -l -v</code>，确认该发行版的 VERSION 列为 2。</p>
+<h2>2. 安装基础组件</h2>
+<p>以下命令在 Ubuntu 终端执行：</p>
+<pre><code class="language-bash">sudo apt update
+sudo apt install -y openjdk-17-jdk python3.12 python3.12-venv
+java -version
+python3.12 --version
+</code></pre>
+<p>如果系统装了多个 JDK，通过 <code>sudo update-alternatives --config java</code> 和 <code>sudo update-alternatives --config javac</code> 将两者切到 Java 17。</p>
+<h2>3. 放置本实验文件</h2>
+<p>解压学生压缩包。在 Ubuntu 终端打开课程目录：</p>
+<pre><code class="language-bash">mkdir -p ~/course-flink
+cd ~/course-flink
+explorer.exe .
+</code></pre>
+<p>把本实验的 <code>配套文件</code> 文件夹复制到打开的窗口，并改名为 <code>lab03</code>。打开该目录时应看到 <code>lab.py</code>、<code>data</code>、<code>scripts</code> 和 <code>环境与运行</code>。</p>
+<h2>4. 安装 PyFlink</h2>
+<p>在 Ubuntu 终端执行：</p>
+<pre><code class="language-bash">cd ~/course-flink
+python3.12 -m venv .venv
+source .venv/bin/activate
+python -m pip install -r &quot;lab03/环境与运行/requirements-course.txt&quot;
+python -m pip check
+</code></pre>
+<p>实验1至实验3共用这里的 <code>.venv</code>。已有同版本环境时，复用该目录即可。</p>
+<h2>5. 激活并验收</h2>
+<pre><code class="language-bash">cd ~/course-flink/lab03
+source scripts/activate.sh
+python scripts/check_ready.py
+python -u smoke_test.py
+</code></pre>
+<p>确认 Python 来自 <code>~/course-flink/.venv/bin/python</code>，Java 主版本为 17，最小作业收集到 10、20、30。之后打开本实验的 <code>README_操作说明.html</code>。如遇报错，打开 <a href="02_%E6%95%85%E9%9A%9C%E6%8E%92%E6%9F%A5.html">故障排查</a> 并从第一条异常开始检查。</p>
+</body></html>

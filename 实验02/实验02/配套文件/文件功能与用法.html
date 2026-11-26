@@ -1,0 +1,83 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>本次配套文件功能与用法</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#243548;max-width:1200px;margin:35px auto;padding:0 24px}h1,h2,h3{color:#173f7a;line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin-top:32px}h3{font-size:19px}a{color:#005dab}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cad5df;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f8}code{font-family:Consolas,monospace}pre{background:#f1f5f9;overflow:auto;padding:16px;line-height:1.55}p{margin:12px 0}@media print{body{font-size:11pt;margin:0}a{color:inherit}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style></head><body><h1>本次配套文件功能与用法</h1>
+<p>先打开 README_操作说明.html。Markdown 与同名 HTML 内容相同。</p>
+<table>
+<thead>
+<tr>
+<th>文件</th>
+<th>功能与用法</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>case_core.py</td>
+<td>路径与写文件工具，由入口程序导入。</td>
+</tr>
+<tr>
+<td>data/raw_orders.jsonl</td>
+<td>本次未清洗逐行消息，保留故意设置的错误；不要修好后再运行。整合12行，实验二6行。</td>
+</tr>
+<tr>
+<td>lab.py</td>
+<td>补齐金额判定与 SQLite 冲突更新赋值，运行清洗、汇总和入库。</td>
+</tr>
+<tr>
+<td>README_操作说明.md</td>
+<td>按文档中的步骤运行并核对结果；同名HTML可直接在浏览器阅读。</td>
+</tr>
+<tr>
+<td>requirements.txt</td>
+<td>声明本实验的 PyFlink 版本。</td>
+</tr>
+<tr>
+<td>scripts/activate.sh</td>
+<td>Ubuntu用source scripts/activate.sh激活共享课程.venv并设置Java17路径；不安装软件。</td>
+</tr>
+<tr>
+<td>scripts/check_ready.py</td>
+<td>只读打印当前解释器与所需环境；报告正常不等于实际作业已经通过。</td>
+</tr>
+<tr>
+<td>smoke_test.py</td>
+<td>实验前实际最小Flink作业，打印10 20 30；在限时实验前验收，不依赖别讲文件。</td>
+</tr>
+<tr>
+<td>verify_outputs.py</td>
+<td>按操作说明运行，读取本轮结果并提示需要核对的差异。</td>
+</tr>
+<tr>
+<td>环境与运行/01_环境准备.md</td>
+<td>首次配置课程环境、放置实验目录和运行最小作业的步骤。</td>
+</tr>
+<tr>
+<td>环境与运行/02_故障排查.md</td>
+<td>启动或最小作业报错时，按现象查找处理步骤。</td>
+</tr>
+<tr>
+<td>环境与运行/activate_course.sh</td>
+<td>按环境指南从课程根目录source本脚本；course激活.venv，可选Kafka版本另有kafka选项。</td>
+</tr>
+<tr>
+<td>环境与运行/check_environment.py</td>
+<td>只读环境详情与版本；按完整环境指南执行，帮助定位安装问题。</td>
+</tr>
+<tr>
+<td>环境与运行/requirements-course.txt</td>
+<td>完整课程环境的固定依赖；在目标Linux虚拟环境中python -m pip install -r本文件。</td>
+</tr>
+<tr>
+<td>环境与运行/官方参考与版本依据.md</td>
+<td>查阅课程环境版本说明与相关文档。</td>
+</tr>
+<tr>
+<td>文件功能与用法.md及.html</td>
+<td>本文件，逐项解释输入、程序、参考与环境材料。</td>
+</tr>
+<tr>
+<td>文件清单_SHA256.json</td>
+<td>只读文件摘要，用于分发完整性核对；不含自身摘要。</td>
+</tr>
+<tr>
+<td>各同名.html文件</td>
+<td>对应Markdown的完整浏览镜像，任选一种阅读；无需逐个重复阅读。</td>
+</tr>
+</tbody></table>
+</body></html>

@@ -1,0 +1,23 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验1操作说明</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#243548;max-width:1200px;margin:35px auto;padding:0 24px}h1,h2,h3{color:#173f7a;line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin-top:32px}h3{font-size:19px}a{color:#005dab}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cad5df;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f8}code{font-family:Consolas,monospace}pre{background:#f1f5f9;overflow:auto;padding:16px;line-height:1.55}p{margin:12px 0}@media print{body{font-size:11pt;margin:0}a{color:inherit}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style></head><body><h1>实验1操作说明</h1>
+<p>先阅读总指导书中对应的实验。</p>
+<h2>启动课程环境</h2>
+<p>在 Ubuntu 中，把本实验的整个 <code>配套文件</code> 文件夹复制到 <code>~/course-flink</code>，按下面的路径重命名。确认 <code>lab.py</code>、<code>data</code> 和 <code>scripts</code> 位于该目录下。首次安装或环境检查失败时，打开 <a href="%E7%8E%AF%E5%A2%83%E4%B8%8E%E8%BF%90%E8%A1%8C/01_%E7%8E%AF%E5%A2%83%E5%87%86%E5%A4%87.html">环境准备</a>。</p>
+<pre><code class="language-bash">cd ~/course-flink/lab01
+source scripts/activate.sh
+python scripts/check_ready.py
+</code></pre>
+<h2>基准运行</h2>
+<p>先读 <code>data/orders.csv</code>，预测各类别的最终金额。在 <code>lab.py</code> 补齐 <code>valid</code> 与 <code>amount</code>，然后执行：</p>
+<pre><code class="language-bash">python -u lab.py
+python verify_outputs.py
+</code></pre>
+<p><code>TOTAL</code> 行显示阶段累计。用每个类别最后出现的累计值核对 <code>results/category_summary.csv</code>。</p>
+<h2>独立变式</h2>
+<p>打开 <code>data/orders_variant.csv</code>，按指导书预测有效条数，并手算一个有多笔有效订单的类别。保留原始输入文件。在 <code>build_variant(source)</code> 中完成过滤、映射、分组和归约。可复用前面完成的 <code>valid</code> 和 <code>amount</code>，需要声明输出类型时可参考基准链使用的 <code>Types.TUPLE</code>。变式结果有三个字段，分别是类别、累计笔数和累计金额（分）。后两个字段分别累计订单记录数和整数分金额。</p>
+<pre><code class="language-bash">python -u lab.py --variant
+python verify_outputs.py --variant
+</code></pre>
+<p>变式结果写入 <code>results/variant_summary.csv</code>。笔数偏差时，先区分是否漏筛了一条记录，还是把商品数量计成了订单笔数。金额偏差时，从异常类别回查各订单的数量和单价。</p>
+<h2>提交</h2>
+<p>提交 <code>lab.py</code>、<code>category_summary.csv</code>、<code>variant_summary.csv</code> 和填写后的实验1报告，报告内摘录实际运行输出。</p>
+</body></html>

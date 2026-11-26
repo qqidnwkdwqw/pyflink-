@@ -1,0 +1,2 @@
+{"tag": "DIRTY", "raw": "{\"order_id\":\"bad1\",", "reason": "Expecting property name enclosed in double quotes: line 1 column 20 (char 19)"}
+{"tag": "DIRTY", "raw": "{\"order_id\": \"bad2\", \"user_id\": \"u2\", \"amount\": -500, \"event_time\": \"2026-10-13T04:00:01+00:00\"}", "reason": "AMOUNT_RULE"}

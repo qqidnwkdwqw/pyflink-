@@ -1,0 +1,129 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>实验2环境故障排查</title><style>body{font:17px/1.8 "Microsoft YaHei",sans-serif;color:#243548;max-width:1200px;margin:35px auto;padding:0 24px}h1,h2,h3{color:#173f7a;line-height:1.4}h1{font-size:30px}h2{font-size:24px;margin-top:32px}h3{font-size:19px}a{color:#005dab}table{border-collapse:collapse;width:100%;margin:16px 0}td,th{border:1px solid #cad5df;padding:9px 12px;text-align:left;vertical-align:top}th{background:#edf3f8}code{font-family:Consolas,monospace}pre{background:#f1f5f9;overflow:auto;padding:16px;line-height:1.55}p{margin:12px 0}@media print{body{font-size:11pt;margin:0}a{color:inherit}pre{white-space:pre-wrap}tr{break-inside:avoid}}</style></head><body><h1>实验2环境故障排查</h1>
+<h2>1. 先保存这些证据</h2>
+<p>Windows PowerShell：<code>wsl --status</code>、<code>wsl -l -v</code>。Ubuntu：<code>pwd</code>、<code>whoami</code>、<code>which python</code>、<code>python --version</code>、<code>python -m pip show apache-flink</code>、<code>java -version</code>、<code>echo &quot;$JAVA_HOME&quot;</code>。保留原始命令、完整报错、发行版名称，不只保留最后一句。</p>
+<table>
+<thead>
+<tr>
+<th>现象</th>
+<th>先判断什么</th>
+<th>具体处理与通过标准</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>apt提示不是命令</td>
+<td>是否还在PowerShell</td>
+<td>打开Ubuntu，出现Linux提示符再运行apt</td>
+</tr>
+<tr>
+<td>WSL_E_DISTRO_NOT_FOUND</td>
+<td>输入的发行版名是否存在</td>
+<td><code>wsl -l -v</code>核对名称；没有则安装指定发行版，不删除现有数据</td>
+</tr>
+<tr>
+<td>WSL安装需提升权限</td>
+<td>Windows终端权限</td>
+<td>管理员PowerShell执行安装，普通代码操作回普通Linux用户</td>
+</tr>
+<tr>
+<td>0x80370102等虚拟化错误</td>
+<td>BIOS虚拟化、Virtual Machine Platform与重启</td>
+<td>按Microsoft指导检查并重启；虚拟机内还涉及嵌套虚拟化</td>
+</tr>
+<tr>
+<td>首次密码输入没反应</td>
+<td>是否只是没有回显</td>
+<td>正常输入Linux密码并回车，不会显示星号</td>
+</tr>
+<tr>
+<td>apt Could not resolve</td>
+<td>Ubuntu DNS/网络</td>
+<td>先检查Windows联网、校园代理，再按WSL网络文档定位，不直接关闭防火墙</td>
+</tr>
+<tr>
+<td>Could not get lock</td>
+<td>是否有正常更新仍运行</td>
+<td>等待更新结束，不删除锁文件，不随意kill系统更新</td>
+</tr>
+<tr>
+<td>python3.12找不到</td>
+<td>发行版是否为Ubuntu24.04</td>
+<td>核对版本；不擅自替换系统Python。旧系统请先确认是否已有Python3.12，或使用Ubuntu24.04环境</td>
+</tr>
+<tr>
+<td>ensurepip不可用</td>
+<td>对应Python的venv组件</td>
+<td>安装python3.12-venv，再创建新的环境目录</td>
+</tr>
+<tr>
+<td>externally-managed-environment</td>
+<td>是否在系统解释器装包</td>
+<td>创建并激活venv，用<code>python -m pip</code>，不加sudo或break-system-packages</td>
+</tr>
+<tr>
+<td>No module named pyflink</td>
+<td>解释器路径与安装位置</td>
+<td>激活目标venv，<code>python -m pip show</code>与<code>which python</code>一致</td>
+</tr>
+<tr>
+<td>No matching distribution</td>
+<td>包名、版本、Python、架构与镜像</td>
+<td>用3.12/x86_64核对官方PyPI；ARM或镜像缺版本另行处理，不随机升级全套</td>
+</tr>
+<tr>
+<td>pip下载中断</td>
+<td>源与网络</td>
+<td>恢复网络后重试同命令，检查磁盘；成功后pip check</td>
+</tr>
+<tr>
+<td>Java command not found</td>
+<td>Ubuntu是否安装JDK</td>
+<td>在Ubuntu安装OpenJDK17，Windows的Java不算Linux安装</td>
+</tr>
+<tr>
+<td>Java Gateway exited</td>
+<td>Java17、JAVA_HOME及第一段JVM错误</td>
+<td>用activate脚本统一当前shell，保存完整错误；不只反复重装Python</td>
+</tr>
+<tr>
+<td>JAVA_HOME为空</td>
+<td>apt未自动设置该变量</td>
+<td>依指南从javac实际路径推导，再验证该目录下java为17</td>
+</tr>
+<tr>
+<td>code找不到或无WSL标识</td>
+<td>Windows VS Code与WSL扩展</td>
+<td>从命令面板连接WSL，再打开Linux目录与选择venv解释器</td>
+</tr>
+<tr>
+<td>Python文件找不到</td>
+<td>当前目录、层级、保存是否成功</td>
+<td><code>pwd</code>与<code>ls</code>，进入lab02目录；不要复制错到Windows桌面</td>
+</tr>
+<tr>
+<td>$&#39;\r&#39;: command not found</td>
+<td>Bash脚本是否CRLF</td>
+<td>编辑器改LF；可<code>sed -i &#39;s/\r$//&#39; 单个明确脚本.sh</code>，不批量改未知系统文件</td>
+</tr>
+<tr>
+<td>运行日志很多</td>
+<td>是否实际有业务输出</td>
+<td>按本实验操作说明查对应业务前缀；日志行数不等于输入或业务条数</td>
+</tr>
+</tbody></table>
+<h2>2. 网络问题的最小检查</h2>
+<p>Ubuntu可用<code>getent hosts pypi.org</code>检查域名解析，用<code>curl -I https://pypi.org</code>检查HTTPS可达。能联网仍无法安装，继续区分代理、证书、版本与磁盘。学校代理、VPN影响可能与Windows浏览器表现不同，记录现象后按官方WSL网络说明处理。</p>
+<h2>3. 正确重跑与保存环境</h2>
+<p>新开终端需要重新激活。修改文件先保存，再语法检查，再实际运行。纯规则参考核验都不是Flink实机成功证据。真实作业启动后仍要核对业务内容。</p>
+<h2>4. 提问模板</h2>
+<pre><code class="language-text">讲次与目标：第__讲，运行__程序。
+Windows/WSL/Ubuntu：__。
+当前路径：__；解释器：__；Python/Java/PyFlink：__。
+当前环境：.venv 或 .venv-kafka；连接器确切名称与哈希：__。
+原始命令：__。
+输入文件、主题、发送次数：__。
+预期结果：__；实际结果：__。
+完整报错：__。
+已经尝试的一项修改及结果：__。
+请先按环境、依赖、输入与业务规则定位，再给最小验证步骤。
+</code></pre>
+</body></html>

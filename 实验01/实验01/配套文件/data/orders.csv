@@ -1,0 +1,7 @@
+﻿order_id,user_id,category,quantity,unit_price_cent,status
+o9001,u1,book,1,1990,PAID
+o9002,u2,pen,4,500,PAID
+o9003,u1,book,1,3000,PAID
+o9004,u3,food,1,500,PAID
+o9008,u4,book,0,900,PAID
+o9009,u2,pen,1,900,CREATED
